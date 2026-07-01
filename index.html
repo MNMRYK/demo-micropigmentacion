@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucia Micropigmentación | Studio & Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Playfair Display"', "serif"],
+              sans: ["Lato", "sans-serif"],
+            },
+            colors: {
+              base: "#FDFBF7" /* Fondo arena muy claro */,
+              topo: "#3E362E" /* Marrón oscuro para texto */,
+              topolight: "#5A5046" /* Marrón medio */,
+              nude: "#D9C5B2" /* Acento Nude 1 */,
+              nudelight: "#E6D3C8" /* Acento Nude 2 */,
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* REGLA ESTRICTA DE LAYOUT SPA */
+      .tab-content {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.4s ease-in-out;
+      }
+      .tab-content.active {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        width: 100%;
+        opacity: 1;
+      }
+
+      /* Utilidades para "Lujo Silencioso" */
+      .tracking-widest-extra {
+        letter-spacing: 0.2em;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Custom Range Slider (Antes/Después) */
+      .slider-ab-container {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        height: 450px;
+        overflow: hidden;
+        border-radius: 16px;
+      }
+      .img-before,
+      .img-after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+      .slider-ab-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50%;
+        height: 100%;
+        overflow: hidden;
+        border-right: 3px solid #fdfbf7;
+      }
+      .slider-ab-control {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        -webkit-appearance: none;
+        outline: none;
+        z-index: 20;
+        margin: 0;
+      }
+      .slider-ab-control::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 40px;
+        height: 40px;
+        background: #d9c5b2;
+        border: 3px solid #fdfbf7;
+        border-radius: 50%;
+        cursor: ew-resize;
+        box-shadow: 0 0 15px rgba(62, 54, 46, 0.3);
+      }
+
+      /* SVG Visagismo Animación Lineal */
+      .visagism-line {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: dash 3s ease-in-out forwards;
+      }
+      @keyframes dash {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-base text-topo font-sans antialiased flex flex-col min-h-screen relative overflow-x-hidden selection:bg-nude selection:text-topo"
+  >
+    <nav
+      class="sticky top-0 z-50 bg-base/90 backdrop-blur-md border-b border-nude/20"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-24">
+          <div
+            class="flex-shrink-0 flex items-center cursor-pointer tab-link"
+            data-target="view-inicio"
+          >
+            <span class="font-serif text-3xl tracking-wider text-topo"
+              >LUCIA Micropigmentación<span class="text-nude">.</span></span
+            >
+          </div>
+
+          <div class="hidden md:flex space-x-10 items-center">
+            <button
+              data-target="view-inicio"
+              class="tab-link nav-item text-xs uppercase tracking-widest-extra text-topo border-b border-topo pb-1 transition-colors"
+            >
+              Inicio
+            </button>
+            <button
+              data-target="view-tratamientos"
+              class="tab-link nav-item text-xs uppercase tracking-widest-extra text-topolight hover:text-topo transition-colors pb-1 border-b border-transparent hover:border-topo"
+            >
+              Tratamientos
+            </button>
+            <button
+              data-target="view-academia"
+              class="tab-link nav-item text-xs uppercase tracking-widest-extra text-topolight hover:text-topo transition-colors pb-1 border-b border-transparent hover:border-topo"
+            >
+              Academia
+            </button>
+            <button
+              data-target="view-portal"
+              class="tab-link text-xs uppercase tracking-widest-extra bg-nude text-topo px-6 py-3 rounded-md hover:bg-nudelight transition-colors flex items-center gap-2 shadow-sm"
+            >
+              <i class="fa-solid fa-key text-[10px]"></i> Portal Alumnas
+            </button>
+          </div>
+
+          <div class="md:hidden flex items-center">
+            <button id="mobile-menu-btn" class="text-topo focus:outline-none">
+              <i id="icon-bars" class="fa-solid fa-bars text-2xl"></i>
+              <i id="icon-close" class="fa-solid fa-xmark text-2xl hidden"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-base absolute w-full border-b border-nude/20 shadow-sm z-40"
+      >
+        <div class="px-6 py-8 space-y-6 flex flex-col items-center">
+          <button
+            data-target="view-inicio"
+            class="tab-link-mobile text-sm uppercase tracking-widest-extra text-topo"
+          >
+            Inicio
+          </button>
+          <button
+            data-target="view-tratamientos"
+            class="tab-link-mobile text-sm uppercase tracking-widest-extra text-topolight"
+          >
+            Tratamientos
+          </button>
+          <button
+            data-target="view-academia"
+            class="tab-link-mobile text-sm uppercase tracking-widest-extra text-topolight"
+          >
+            Academia
+          </button>
+          <button
+            data-target="view-portal"
+            class="tab-link-mobile text-sm uppercase tracking-widest-extra bg-nude text-topo px-8 py-3 rounded-md w-full text-center"
+          >
+            Portal Alumnas
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col w-full relative">
+      <section
+        id="view-inicio"
+        class="tab-content active px-4 py-12 md:py-16 lg:px-8"
+      >
+        <div
+          class="relative w-full max-w-6xl mx-auto rounded-3xl overflow-hidden mb-24 shadow-2xl bg-cover bg-center"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1920&q=80&quot;);
+          "
+        >
+          <div class="absolute inset-0 bg-base/85 backdrop-blur-[2px]"></div>
+
+          <div class="relative z-10 text-center py-24 px-6">
+            <span
+              class="text-xs uppercase tracking-widest-extra text-topo font-bold mb-4 block"
+              >PMU Studio & Academy</span
+            >
+            <h1
+              class="font-serif text-5xl md:text-7xl text-topo leading-tight mb-8"
+            >
+              El arte de resaltar tu <br class="hidden md:block" />
+              <span class="italic font-light">belleza natural</span>
+            </h1>
+            <p class="text-topo font-medium text-lg mb-12 max-w-2xl mx-auto">
+              Dominamos la técnica para que tú domines tu confianza. Descubre
+              nuestros tratamientos de lujo o fórmate con nuestro método
+              exclusivo.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+              <button
+                onclick="goToTab('view-tratamientos')"
+                class="border border-topo bg-topo text-base hover:bg-transparent hover:text-topo px-8 py-4 uppercase text-xs tracking-widest-extra transition-colors duration-300 rounded-sm"
+              >
+                Quiero un Tratamiento
+              </button>
+              <button
+                onclick="goToTab('view-academia')"
+                class="border-2 border-nude bg-white/50 backdrop-blur-md text-topo hover:bg-nude px-8 py-4 uppercase text-xs tracking-widest-extra transition-colors duration-300 rounded-sm"
+              >
+                Soy Profesional
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="max-w-3xl mx-auto bg-white rounded-2xl p-10 md:p-14 shadow-[0_10px_40px_rgba(62,54,46,0.03)] border border-nude/20 mb-24 text-center"
+        >
+          <h3 class="font-serif text-3xl text-topo mb-4">
+            ¿Cuál es tu técnica ideal?
+          </h3>
+          <p class="text-topolight font-light mb-10">
+            Descubre el tratamiento perfecto según el acabado que deseas en tus
+            cejas.
+          </p>
+
+          <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+            <button
+              class="quiz-btn border border-nude text-topo px-6 py-3 rounded-full hover:bg-nude transition-colors"
+              data-result="microblading"
+            >
+              Natural (Pelo a pelo)
+            </button>
+            <button
+              class="quiz-btn border border-nude text-topo px-6 py-3 rounded-full hover:bg-nude transition-colors"
+              data-result="powder"
+            >
+              Maquillado (Polvo)
+            </button>
+          </div>
+
+          <div
+            id="quiz-result"
+            class="hidden opacity-0 transition-opacity duration-500 bg-base p-6 rounded-lg border border-nude/30"
+          ></div>
+        </div>
+
+        <div
+          class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 bg-white p-12 rounded-3xl border border-nude/10 shadow-sm"
+        >
+          <div class="w-full md:w-1/2">
+            <span
+              class="text-xs uppercase tracking-widest-extra text-nude font-bold mb-2 block"
+              >La Ciencia de la Belleza</span
+            >
+            <h2 class="font-serif text-4xl text-topo mb-6">
+              Mapeo y Visagismo
+            </h2>
+            <p class="text-topolight font-light mb-10">
+              Aplicamos la Proporción Áurea (Phi) para diseñar la simetría
+              perfecta adaptada a tu estructura ósea.
+            </p>
+
+            <div class="space-y-4">
+              <button
+                class="visagism-btn w-full text-left p-4 border-l-2 border-nude bg-base text-topo uppercase tracking-widest-extra text-xs transition-all shadow-sm"
+                data-area="cejas"
+              >
+                Arquitectura de Cejas
+              </button>
+              <button
+                class="visagism-btn w-full text-left p-4 border-l-2 border-transparent hover:border-nude/50 text-topolight uppercase tracking-widest-extra text-xs transition-all"
+                data-area="labios"
+              >
+                Neutralización de Labios
+              </button>
+              <button
+                class="visagism-btn w-full text-left p-4 border-l-2 border-transparent hover:border-nude/50 text-topolight uppercase tracking-widest-extra text-xs transition-all"
+                data-area="ojos"
+              >
+                Eyeliner Invisible
+              </button>
+            </div>
+
+            <div
+              id="visagism-text"
+              class="mt-8 p-6 bg-base border border-nude/20 rounded-lg text-topolight font-light italic"
+            >
+              "En las cejas, medimos la distancia entre los ojos y la aleta
+              nasal para crear el arco de máxima tensión que eleve la mirada de
+              forma natural sin endurecer el gesto."
+            </div>
+          </div>
+
+          <div class="w-full md:w-1/2 flex justify-center">
+            <svg
+              viewBox="0 0 200 250"
+              class="w-64 h-auto opacity-80"
+              fill="none"
+              stroke="#D9C5B2"
+              stroke-width="1.5"
+            >
+              <path class="visagism-line" d="M 60 100 Q 100 250 140 100" />
+              <path
+                class="visagism-line"
+                d="M 100 50 L 100 200"
+                stroke-dasharray="2,4"
+              />
+              <path
+                class="visagism-line"
+                d="M 40 100 Q 70 80 100 100 Q 130 80 160 100"
+                stroke-dasharray="2,4"
+              />
+              <circle
+                cx="70"
+                cy="80"
+                r="3"
+                fill="#3E362E"
+                class="animate-pulse"
+              />
+              <circle
+                cx="130"
+                cy="80"
+                r="3"
+                fill="#3E362E"
+                class="animate-pulse"
+              />
+              <circle
+                cx="100"
+                cy="170"
+                r="3"
+                fill="#3E362E"
+                class="animate-pulse"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="view-tratamientos"
+        class="tab-content bg-base px-4 py-16 md:py-24 lg:px-8"
+      >
+        <div class="max-w-5xl mx-auto w-full">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl text-topo mb-4">
+              Tratamientos Exclusivos
+            </h2>
+            <p class="text-topolight font-light">
+              Resultados sutiles, hiperrealistas y adaptados a ti.
+            </p>
+          </div>
+
+          <div class="mb-24">
+            <h3
+              class="text-sm uppercase tracking-widest-extra text-topo font-bold mb-6 text-center"
+            >
+              Transformación Real
+            </h3>
+
+            <div class="slider-ab-container shadow-2xl">
+              <img
+                src="antes.jpg"
+                alt="Antes"
+                class="img-before"
+                style="filter: grayscale(30%) contrast(80%) brightness(110%)"
+              />
+              <div class="absolute top-6 right-6 z-10">
+                <span
+                  class="bg-white/90 text-topo px-4 py-2 text-xs uppercase tracking-widest font-bold rounded shadow-sm"
+                  >Antes</span
+                >
+              </div>
+
+              <div id="slider-overlay" class="slider-ab-overlay">
+                <img
+                  src="despues.jpg"
+                  alt="Después"
+                  class="img-after"
+                  style="width: 100vw; max-width: 900px"
+                />
+                <div class="absolute top-6 left-6 z-10">
+                  <span
+                    class="bg-topo/90 text-white px-4 py-2 text-xs uppercase tracking-widest font-bold rounded shadow-sm"
+                    >Después (Curado)</span
+                  >
+                </div>
+              </div>
+
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                id="slider-input"
+                class="slider-ab-control"
+              />
+            </div>
+            <p class="text-center text-xs text-topolight mt-6 italic">
+              Desliza para ver el resultado tras 30 días de curación. Técnica:
+              Microblading Avanzado.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl p-8 md:p-16 border border-nude/20 shadow-sm"
+          >
+            <div class="text-center mb-16">
+              <h3 class="font-serif text-3xl text-topo mb-2">
+                El Proceso de Curación
+              </h3>
+              <p class="text-topolight font-light">
+                Despejamos tus dudas. El color cambia y evoluciona, es
+                completamente normal.
+              </p>
+            </div>
+
+            <div
+              class="flex justify-between items-center relative mb-12 max-w-2xl mx-auto"
+            >
+              <div class="absolute w-full h-px bg-nude top-1/2 -z-10"></div>
+
+              <button
+                class="timeline-btn relative z-10 w-12 h-12 rounded-full bg-topo text-base border-4 border-white shadow-md font-bold text-sm flex items-center justify-center transition-all"
+                data-phase="1"
+              >
+                1
+              </button>
+              <button
+                class="timeline-btn relative z-10 w-12 h-12 rounded-full bg-nude text-topo border-4 border-white shadow-md font-bold text-sm flex items-center justify-center transition-all hover:scale-110"
+                data-phase="2"
+              >
+                5
+              </button>
+              <button
+                class="timeline-btn relative z-10 w-12 h-12 rounded-full bg-nude text-topo border-4 border-white shadow-md font-bold text-sm flex items-center justify-center transition-all hover:scale-110"
+                data-phase="3"
+              >
+                30
+              </button>
+            </div>
+
+            <div class="max-w-lg mx-auto text-center min-h-[120px]">
+              <h4
+                id="timeline-title"
+                class="font-bold text-topo uppercase tracking-widest-extra text-sm mb-4"
+              >
+                Día 1: Recién Hecho
+              </h4>
+              <p
+                id="timeline-desc"
+                class="text-topolight font-light leading-relaxed"
+              >
+                El pigmento se verá hasta un 40% más oscuro e intenso. Es normal
+                sentir una leve rojez en la zona tratada. No mojes las cejas y
+                aplica la crema regeneradora recomendada.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="view-academia"
+        class="tab-content bg-white px-4 py-16 md:py-24 lg:px-8"
+      >
+        <div class="max-w-6xl mx-auto w-full">
+          <div
+            class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6"
+          >
+            <div>
+              <h2 class="font-serif text-4xl md:text-5xl text-topo mb-4">
+                La Academia
+              </h2>
+              <p class="text-topolight font-light">
+                Eleva tus ingresos dominando las técnicas más demandadas del
+                Permanent Makeup.
+              </p>
+            </div>
+            <div
+              class="flex gap-2 bg-base p-1 rounded-md border border-nude/30"
+            >
+              <button
+                class="filter-btn active bg-nude text-topo px-4 py-2 rounded text-xs uppercase tracking-widest font-bold transition-all shadow-sm"
+                data-city="all"
+              >
+                Todos
+              </button>
+              <button
+                class="filter-btn bg-transparent text-topolight hover:bg-nude/20 px-4 py-2 rounded text-xs uppercase tracking-widest transition-all"
+                data-city="madrid"
+              >
+                Madrid
+              </button>
+              <button
+                class="filter-btn bg-transparent text-topolight hover:bg-nude/20 px-4 py-2 rounded text-xs uppercase tracking-widest transition-all"
+                data-city="miami"
+              >
+                Miami
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="bg-topo rounded-2xl p-8 md:p-12 mb-16 text-base relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl"
+          >
+            <div
+              class="absolute -right-20 -top-20 w-64 h-64 bg-nude opacity-10 rounded-full blur-3xl"
+            ></div>
+
+            <div class="relative z-10">
+              <span
+                class="bg-nude text-topo text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-4 inline-block shadow-sm"
+                >Plazas Limitadas</span
+              >
+              <h3 class="font-serif text-3xl mb-2">Masterclass PMU Avanzado</h3>
+              <p class="text-nude font-light mb-8">
+                <i class="fa-solid fa-location-dot mr-2"></i> Madrid - Hotel
+                Wellington
+              </p>
+
+              <div class="flex gap-4 items-center">
+                <div class="text-center">
+                  <span id="cd-days" class="block text-3xl font-serif">03</span>
+                  <span
+                    class="text-[10px] uppercase tracking-widest text-topolight"
+                    >Días</span
+                  >
+                </div>
+                <span class="text-2xl font-serif pt-1 text-topolight">:</span>
+                <div class="text-center">
+                  <span id="cd-hours" class="block text-3xl font-serif"
+                    >14</span
+                  >
+                  <span
+                    class="text-[10px] uppercase tracking-widest text-topolight"
+                    >Hrs</span
+                  >
+                </div>
+                <span class="text-2xl font-serif pt-1 text-topolight">:</span>
+                <div class="text-center">
+                  <span id="cd-mins" class="block text-3xl font-serif">45</span>
+                  <span
+                    class="text-[10px] uppercase tracking-widest text-topolight"
+                    >Min</span
+                  >
+                </div>
+                <span class="text-2xl font-serif pt-1 text-nude">:</span>
+                <div class="text-center text-nude">
+                  <span id="cd-secs" class="block text-3xl font-serif">00</span>
+                  <span class="text-[10px] uppercase tracking-widest opacity-80"
+                    >Sec</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="relative z-10 bg-base text-topo hover:bg-nude px-8 py-4 uppercase text-xs tracking-widest-extra transition-colors duration-300 rounded-sm w-full md:w-auto font-bold shadow-md"
+            >
+              Reservar Plaza (990€)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="course-card group bg-base rounded-2xl overflow-hidden shadow-sm border border-nude/20 hover:shadow-xl transition-all"
+              data-city="madrid"
+            >
+              <div class="h-56 bg-cover bg-center relative">
+                <!-- La etiqueta <div> de arriba ya está cerrada con el > -->
+
+                <img
+                  src="micro.jpg"
+                  alt="Perfeccionamiento Eyeliner"
+                  class="w-full h-full object-cover"
+                />
+
+                <div
+                  class="absolute inset-0 bg-topo/20 group-hover:bg-transparent transition-colors"
+                ></div>
+
+                <span
+                  class="absolute top-4 left-4 bg-white/90 backdrop-blur text-topo text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded shadow-sm"
+                  >Madrid</span
+                >
+              </div>
+              <div class="p-6">
+                <h4 class="font-serif text-xl text-topo mb-2">
+                  Perfeccionamiento Eyeliner
+                </h4>
+                <p
+                  class="text-sm text-topolight font-light mb-6 flex items-center gap-2"
+                >
+                  <i class="fa-regular fa-file-pdf text-nude"></i> PDF y
+                  Certificado Incluido
+                </p>
+                <div
+                  class="flex justify-between items-center border-t border-nude/20 pt-4 mt-auto"
+                >
+                  <span class="font-bold text-topo text-xl">450€</span>
+                  <span
+                    class="text-xs uppercase tracking-widest font-bold text-nude hover:text-topo cursor-pointer transition-colors"
+                    >Ver Detalles <i class="fa-solid fa-arrow-right ml-1"></i
+                  ></span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="course-card group bg-base rounded-2xl overflow-hidden shadow-sm border border-nude/20 hover:shadow-xl transition-all"
+              data-city="miami"
+            >
+              <div class="h-56 w-full relative overflow-hidden">
+                <img
+                  src="pexels-shiny-diamond-3762453.jpg"
+                  alt="Neutralización Labial"
+                  class="w-full h-full object-cover"
+                />
+
+                <div
+                  class="absolute inset-0 bg-topo/20 group-hover:bg-transparent transition-colors"
+                ></div>
+
+                <span
+                  class="absolute top-4 left-4 bg-white/90 backdrop-blur text-topo text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded shadow-sm"
+                  >Miami</span
+                >
+              </div>
+              <div class="p-6">
+                <h4 class="font-serif text-xl text-topo mb-2">
+                  Neutralización Labial
+                </h4>
+                <p
+                  class="text-sm text-topolight font-light mb-6 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-droplet text-nude"></i> Práctica en
+                  modelo real
+                </p>
+                <div
+                  class="flex justify-between items-center border-t border-nude/20 pt-4 mt-auto"
+                >
+                  <span class="font-bold text-topo text-xl">890$</span>
+                  <span
+                    class="text-xs uppercase tracking-widest font-bold text-nude hover:text-topo cursor-pointer transition-colors"
+                    >Ver Detalles <i class="fa-solid fa-arrow-right ml-1"></i
+                  ></span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="course-card group bg-base rounded-2xl overflow-hidden shadow-sm border border-nude/20 hover:shadow-xl transition-all"
+              data-city="all"
+            >
+              <div class="h-56 relative overflow-hidden">
+                <img
+                  src="colorimetria.jpg"
+                  alt="Masterclass Colorimetría"
+                  class="w-full h-full object-cover"
+                />
+                <!-- Overlay y elementos encima -->
+                <div
+                  class="absolute inset-0 bg-topo/40 group-hover:bg-topo/20 transition-colors"
+                ></div>
+                <i
+                  class="fa-solid fa-play absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-4xl opacity-80 group-hover:scale-110 transition-transform"
+                ></i>
+                <span
+                  class="absolute top-4 left-4 bg-topo/90 backdrop-blur text-white text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded shadow-sm"
+                >
+                  Online VOD
+                </span>
+              </div>
+              <div class="p-6">
+                <h4 class="font-serif text-xl text-topo mb-2">
+                  Masterclass Colorimetría
+                </h4>
+                <p
+                  class="text-sm text-topolight font-light mb-6 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-infinity text-nude"></i> Acceso de por
+                  vida
+                </p>
+                <div
+                  class="flex justify-between items-center border-t border-nude/20 pt-4 mt-auto"
+                >
+                  <span class="font-bold text-topo text-xl">120€</span>
+                  <span
+                    class="text-xs uppercase tracking-widest font-bold text-nude hover:text-topo cursor-pointer transition-colors"
+                    >Comprar <i class="fa-solid fa-arrow-right ml-1"></i
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="view-portal"
+        class="tab-content bg-base px-4 py-16 md:py-24 lg:px-8"
+      >
+        <div class="max-w-6xl mx-auto w-full">
+          <div
+            class="bg-topo text-white rounded-2xl p-8 md:p-12 mb-10 flex flex-col md:flex-row items-center justify-between shadow-2xl"
+          >
+            <div>
+              <h2 class="font-serif text-3xl mb-2">Bienvenida, Laura.</h2>
+              <p class="text-nude font-light">
+                Estás en el 65% de tu Certificación Avanzada PMU.
+              </p>
+            </div>
+            <div class="mt-6 md:mt-0 w-full md:w-64">
+              <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                <div class="bg-nude h-full w-[65%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-8">
+              <div
+                class="bg-white rounded-2xl p-8 border border-nude/20 shadow-sm"
+              >
+                <h3 class="font-serif text-xl text-topo mb-6 text-center">
+                  Matcher de Colorimetría PMU
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                  <div>
+                    <label
+                      class="block text-[10px] uppercase tracking-widest text-topo font-bold mb-2"
+                      >Tono de Piel</label
+                    >
+                    <select
+                      id="skin-tone"
+                      class="w-full bg-base border border-nude/50 p-3 rounded-lg text-sm outline-none"
+                    >
+                      <option value="clara">Piel Clara (I-II) - Frío</option>
+                      <option value="media">
+                        Piel Media (III-IV) - Cálido
+                      </option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      class="block text-[10px] uppercase tracking-widest text-topo font-bold mb-2"
+                      >Color de Pelo</label
+                    >
+                    <select
+                      id="hair-color"
+                      class="w-full bg-base border border-nude/50 p-3 rounded-lg text-sm outline-none"
+                    >
+                      <option value="rubio">Rubio / Ceniza</option>
+                      <option value="oscuro">Moreno / Negro</option>
+                    </select>
+                  </div>
+                </div>
+                <button
+                  id="btn-matcher"
+                  class="w-full bg-topo text-white font-bold py-3 rounded-lg hover:bg-topolight transition-colors"
+                >
+                  Analizar Mezcla
+                </button>
+                <div
+                  id="matcher-result"
+                  class="hidden mt-6 p-4 bg-nude/10 rounded-lg text-center border border-nude/20"
+                >
+                  <h4
+                    id="matcher-pigment"
+                    class="font-bold text-topo text-sm"
+                  ></h4>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-8 border border-nude/20">
+                <h3 class="font-serif text-xl text-topo mb-6">
+                  Material Descargable
+                </h3>
+                <div class="grid gap-3">
+                  <a
+                    href="#"
+                    class="flex items-center justify-between p-4 bg-base rounded-lg hover:bg-nudelight transition-colors"
+                  >
+                    <span class="text-sm font-bold"
+                      ><i class="fa-solid fa-file-pdf text-nude mr-2"></i> Guía
+                      de Trazos 2026</span
+                    >
+                    <i class="fa-solid fa-download text-topolight text-xs"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center justify-between p-4 bg-base rounded-lg hover:bg-nudelight transition-colors"
+                  >
+                    <span class="text-sm font-bold"
+                      ><i class="fa-solid fa-file-pdf text-nude mr-2"></i> Ficha
+                      Consentimiento Legal</span
+                    >
+                    <i class="fa-solid fa-download text-topolight text-xs"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-2xl p-8 border border-nude/20 shadow-sm h-fit"
+            >
+              <h3 class="font-serif text-xl text-topo mb-6">
+                Próximas Mentorías
+              </h3>
+              <div class="space-y-4">
+                <div class="border-l-4 border-nude pl-4 py-2">
+                  <p class="text-xs font-bold text-nude uppercase">
+                    25 Octubre
+                  </p>
+                  <p class="font-bold text-topo">
+                    Resolución de dudas en directo
+                  </p>
+                  <button
+                    class="text-xs mt-2 text-cyan-600 font-bold hover:underline"
+                  >
+                    Acceder al link Zoom
+                  </button>
+                </div>
+                <div class="border-l-4 border-slate-200 pl-4 py-2">
+                  <p class="text-xs font-bold text-slate-400 uppercase">
+                    02 Noviembre
+                  </p>
+                  <p class="font-bold text-topo">Análisis de casos reales</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-topo text-base py-12 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <span class="font-serif text-2xl tracking-wider text-base block mb-4"
+          >LUCIA Micropigmentación<span class="text-nude">.</span></span
+        >
+        <p class="text-nude font-light text-sm mb-6">
+          El arte del lujo silencioso en PMU.
+        </p>
+        <p class="text-base/50 text-xs">
+          © 2026 Aura PMU Academy. Diseño exclusivo por
+          <a
+            href="https://mndesignweb.es/"
+            target="_blank"
+            class="text-nude hover:text-base transition-colors font-bold"
+            >MNDesignWeb</a
+          >.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- 1. LÓGICA SPA (Pestañas y Menú Móvil) ---
+        const tabLinks = document.querySelectorAll(
+          ".tab-link, .tab-link-mobile",
+        );
+        const tabContents = document.querySelectorAll(".tab-content");
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconBars = document.getElementById("icon-bars");
+        const iconClose = document.getElementById("icon-close");
+
+        window.goToTab = function (targetId) {
+          tabContents.forEach((content) => content.classList.remove("active"));
+
+          document.querySelectorAll(".tab-link.nav-item").forEach((link) => {
+            link.classList.remove("text-topo", "border-topo");
+            link.classList.add("text-topolight", "border-transparent");
+          });
+
+          document.getElementById(targetId).classList.add("active");
+
+          const activeLink = document.querySelector(
+            `.tab-link.nav-item[data-target="${targetId}"]`,
+          );
+          if (activeLink) {
+            activeLink.classList.remove("text-topolight", "border-transparent");
+            activeLink.classList.add("text-topo", "border-topo");
+          }
+
+          mobileMenu.classList.add("hidden");
+          iconBars.classList.remove("hidden");
+          iconClose.classList.add("hidden");
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        tabLinks.forEach((link) => {
+          link.addEventListener("click", (e) =>
+            goToTab(e.currentTarget.getAttribute("data-target")),
+          );
+        });
+
+        mobileMenuBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+          iconBars.classList.toggle("hidden");
+          iconClose.classList.toggle("hidden");
+        });
+
+        // --- 2. INICIO: Quiz Técnica Ideal ---
+        const quizBtns = document.querySelectorAll(".quiz-btn");
+        const quizResult = document.getElementById("quiz-result");
+
+        quizBtns.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            quizBtns.forEach((b) => {
+              b.classList.remove("bg-nude", "font-bold");
+              b.classList.add("bg-transparent");
+            });
+            e.currentTarget.classList.remove("bg-transparent");
+            e.currentTarget.classList.add("bg-nude", "font-bold");
+
+            const resultType = e.currentTarget.getAttribute("data-result");
+            quizResult.classList.remove("hidden");
+            setTimeout(() => quizResult.classList.remove("opacity-0"), 10);
+
+            if (resultType === "microblading") {
+              quizResult.innerHTML = `
+                            <h4 class="font-serif text-2xl text-topo mb-2">Microblading Hiperrealista</h4>
+                            <p class="text-sm font-light text-topolight">Trazamos pelo a pelo camuflando el diseño con tu vello natural. Indetectable y extremadamente elegante para pieles secas o mixtas.</p>
+                        `;
+            } else {
+              quizResult.innerHTML = `
+                            <h4 class="font-serif text-2xl text-topo mb-2">Powder Brows (Efecto Polvo)</h4>
+                            <p class="text-sm font-light text-topolight">Sombreado sutil que simula un maquillaje diario impecable. Ideal para pieles grasas, maduras y máxima retención del color.</p>
+                        `;
+            }
+          });
+        });
+
+        // --- 3. INICIO: Mapa de Visagismo ---
+        const visagismBtns = document.querySelectorAll(".visagism-btn");
+        const visagismText = document.getElementById("visagism-text");
+
+        const visagismCopy = {
+          cejas:
+            '"En las cejas, medimos la distancia entre los ojos y la aleta nasal para crear el arco de máxima tensión que eleve la mirada de forma natural sin endurecer el gesto."',
+          labios:
+            '"En los labios, corregimos asimetrías del arco de cupido e iluminamos el contorno, devolviendo la juventud y el tono sonrosado perdido con los años."',
+          ojos: '"En el eyeliner, pigmentamos únicamente la línea de las pestañas (lash line) para crear un efecto de mayor densidad sin aspecto de maquillaje pesado."',
+        };
+
+        visagismBtns.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            visagismBtns.forEach((b) => {
+              b.classList.remove("border-nude", "bg-base", "text-topo");
+              b.classList.add("border-transparent", "text-topolight");
+            });
+
+            e.currentTarget.classList.remove(
+              "border-transparent",
+              "text-topolight",
+            );
+            e.currentTarget.classList.add(
+              "border-nude",
+              "bg-base",
+              "text-topo",
+            );
+
+            const area = e.currentTarget.getAttribute("data-area");
+            visagismText.style.opacity = 0;
+
+            setTimeout(() => {
+              visagismText.textContent = visagismCopy[area];
+              visagismText.style.opacity = 1;
+              visagismText.style.transition = "opacity 0.3s ease";
+            }, 200);
+          });
+        });
+
+        // --- 4. TRATAMIENTOS: Slider Antes/Después ---
+        const sliderInput = document.getElementById("slider-input");
+        const sliderOverlay = document.getElementById("slider-overlay");
+
+        if (sliderInput && sliderOverlay) {
+          sliderInput.addEventListener("input", (e) => {
+            const val = e.target.value;
+            sliderOverlay.style.width = `${val}%`;
+          });
+        }
+
+        // --- 5. TRATAMIENTOS: Timeline de Curación ---
+        const tlBtns = document.querySelectorAll(".timeline-btn");
+        const tlTitle = document.getElementById("timeline-title");
+        const tlDesc = document.getElementById("timeline-desc");
+
+        const timelineData = {
+          1: {
+            t: "Día 1: Recién Hecho",
+            d: "El pigmento se verá hasta un 40% más oscuro e intenso. Es normal sentir una leve rojez. No mojes la zona y aplica la crema recomendada.",
+          },
+          2: {
+            t: "Día 5-7: Descamación",
+            d: "Comenzará una ligera descamación (efecto caspita). Bajo ninguna circunstancia arranques las costras. El color parecerá haber desaparecido, no te asustes.",
+          },
+          3: {
+            t: "Día 30: Curado Real",
+            d: "El color aflora de nuevo a la superficie, un 30% más suave que el día 1, asentándose en un tono empolvado, cicatrizado y perfectamente natural.",
+          },
+        };
+
+        tlBtns.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            tlBtns.forEach((b) => {
+              b.classList.remove("bg-topo", "text-base");
+              b.classList.add("bg-nude", "text-topo");
+            });
+            e.currentTarget.classList.remove("bg-nude", "text-topo");
+            e.currentTarget.classList.add("bg-topo", "text-base");
+
+            const phase = e.currentTarget.getAttribute("data-phase");
+            tlTitle.style.opacity = 0;
+            tlDesc.style.opacity = 0;
+
+            setTimeout(() => {
+              tlTitle.textContent = timelineData[phase].t;
+              tlDesc.textContent = timelineData[phase].d;
+              tlTitle.style.opacity = 1;
+              tlDesc.style.opacity = 1;
+              tlTitle.style.transition = "opacity 0.3s";
+              tlDesc.style.transition = "opacity 0.3s";
+            }, 200);
+          });
+        });
+
+        // --- 6. ACADEMIA: Filtros Presenciales ---
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const courseCards = document.querySelectorAll(".course-card");
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            filterBtns.forEach((b) => {
+              b.classList.remove(
+                "bg-nude",
+                "text-topo",
+                "font-bold",
+                "shadow-sm",
+              );
+              b.classList.add("bg-transparent", "text-topolight");
+            });
+
+            e.currentTarget.classList.remove(
+              "bg-transparent",
+              "text-topolight",
+            );
+            e.currentTarget.classList.add(
+              "bg-nude",
+              "text-topo",
+              "font-bold",
+              "shadow-sm",
+            );
+
+            const filter = e.currentTarget.getAttribute("data-city");
+
+            courseCards.forEach((card) => {
+              if (
+                filter === "all" ||
+                card.getAttribute("data-city") === filter
+              ) {
+                card.style.display = "block";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+
+        // --- 7. ACADEMIA: Cuenta Atrás (Urgencia) ---
+        let time = 3 * 24 * 60 * 60 + 14 * 60 * 60 + 45 * 60;
+        const elDays = document.getElementById("cd-days");
+        const elHours = document.getElementById("cd-hours");
+        const elMins = document.getElementById("cd-mins");
+        const elSecs = document.getElementById("cd-secs");
+
+        if (elDays) {
+          setInterval(() => {
+            if (time <= 0) return;
+            time--;
+
+            const d = Math.floor(time / (24 * 3600));
+            const h = Math.floor((time % (24 * 3600)) / 3600);
+            const m = Math.floor((time % 3600) / 60);
+            const s = Math.floor(time % 60);
+
+            elDays.textContent = d < 10 ? "0" + d : d;
+            elHours.textContent = h < 10 ? "0" + h : h;
+            elMins.textContent = m < 10 ? "0" + m : m;
+            elSecs.textContent = s < 10 ? "0" + s : s;
+          }, 1000);
+        }
+
+        // --- 8. PORTAL: Matcher de Colorimetría ---
+        const btnMatcher = document.getElementById("btn-matcher");
+        const skinTone = document.getElementById("skin-tone");
+        const hairColor = document.getElementById("hair-color");
+        const matcherResult = document.getElementById("matcher-result");
+        const matcherPigment = document.getElementById("matcher-pigment");
+        const matcherDesc = document.getElementById("matcher-desc");
+
+        if (btnMatcher) {
+          btnMatcher.addEventListener("click", () => {
+            const s = skinTone.value;
+            const h = hairColor.value;
+
+            matcherResult.classList.remove("hidden");
+
+            if (s === "clara" && h === "rubio") {
+              matcherPigment.textContent =
+                "Honey Blonde + 1 Gota Modificador Naranja";
+              matcherDesc.textContent =
+                "Las pieles claras (frías) tienden a asilar el pigmento a gris. El naranja previene el tono ceniza, manteniendo el rubio natural.";
+            } else if (s === "media" && h === "castano") {
+              matcherPigment.textContent = "Medium Brown (Base Neutra)";
+              matcherDesc.textContent =
+                "Combinación perfecta directa del bote. Sana de forma cálida en fototipos III sin oscurecer en exceso.";
+            } else if (s === "oscura" || h === "oscuro") {
+              matcherPigment.textContent =
+                "Darkest Brown + 1 Gota Modificador Amarillo";
+              matcherDesc.textContent =
+                "El negro puro NO se usa en PMU. Usamos el marrón más oscuro y calentamos la mezcla con amarillo para evitar que sane azulado.";
+            } else {
+              matcherPigment.textContent = "Light Brown (Neutra)";
+              matcherDesc.textContent =
+                "Pigmento versátil. Lo ideal es empezar claro en la primera sesión y oscurecer en el retoque si la clienta lo desea.";
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
